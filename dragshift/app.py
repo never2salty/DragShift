@@ -22,7 +22,6 @@ from .dropzone import DropIcon
 from .radial import Item, RadialMenu
 from .settings import Settings, SettingsWindow, WelcomeWindow, TRIGGERS
 from .toasts import ToastStack
-from .trigger import DragShiftWatcher
 from .util import UserError, category, file_size, human_size, keep, release
 
 APP_NAME = "DragShift"
@@ -181,15 +180,7 @@ class DragShiftApp(QObject):
         self.menu = RadialMenu(self.build_rings, self.describe)
         self.menu.activated.connect(self.run_item)
 
-        # the watcher only manages menus it opened (drag mode); click-mode menus (tray, right-click,
-        # Send To) must not be closed just because no mouse button is held
-        self.watcher = DragShiftWatcher(lambda: self.menu.isVisible() and not self.menu.click_mode,
-                                        lambda: self.menu.got_drag, self)
-        self.watcher.set_key(self.settings.get("trigger"))
-        self.watcher.show_menu.connect(lambda pos: self.menu.popup(pos))
-        self.watcher.toggle_ring.connect(self.menu.next_ring)
-        self.watcher.hide_menu.connect(self.menu.close_menu)
-        self.watcher.start()
+        # 1.8.2: no more Shift-while-dragging menu. Files go onto the drop circle (or tray / Send To).
 
         # files handed over by "Send to", the right-click menu, or a second launch
         self._pending: list[str] = []
@@ -200,12 +191,9 @@ class DragShiftApp(QObject):
         self.server.newConnection.connect(self._ipc)
 
         self.tray = QSystemTrayIcon(make_tray_icon(), self)
-        self.tray.setToolTip(f"{APP_NAME} — press {self.trigger_label()} while dragging a file · double-click: drop circle")
+        self.tray.setToolTip(f"{APP_NAME} — drop files on the drop circle · double-click: bring it back")
         m = QMenu()
         m.setStyleSheet(glass.QSS)
-        self.act_enabled = QAction("Enabled", m, checkable=True, checked=True)
-        self.act_enabled.toggled.connect(lambda on: setattr(self.watcher, "enabled", on))
-        m.addAction(self.act_enabled)
         m.addAction("Open a file…", self.open_dialog)
         m.addAction("Convert a folder…", self.open_folder_dialog)
         m.addAction("Player / Trim…", lambda: self.open_player([], "player"))
@@ -278,7 +266,7 @@ class DragShiftApp(QObject):
                 self.queue_files(files)
             elif data.get("show"):
                 self.toasts.info("DragShift is already running",
-                                 f"Drag any file and press {self.trigger_label()}. It lives in the tray.")
+                                 "Drop files on the drop circle. It lives in the tray.")
             sock.disconnectFromServer()
             sock.deleteLater()
 
@@ -776,8 +764,7 @@ class DragShiftApp(QObject):
         on = bool(self.settings.get("drop_icon"))
         if on != (self.drop_icon is not None):
             self.set_drop_icon(on)
-        self.watcher.set_key(self.settings.get("trigger"))
-        self.tray.setToolTip(f"{APP_NAME} — press {self.trigger_label()} while dragging a file · double-click: drop circle")
+        self.tray.setToolTip(f"{APP_NAME} — drop files on the drop circle · double-click: bring it back")
         if not getattr(self, "_hotkeys_paused", False):
             self.register_hotkeys(warn=True)
 
@@ -1009,7 +996,7 @@ def main(argv: list[str] | None = None) -> int:
         QTimer.singleShot(300, app.show_welcome)
     elif "--quiet" not in argv:
         QTimer.singleShot(400, lambda: app.toasts.info(
-            "DragShift is running", f"Drag any file, then press {app.trigger_label()}."))
+            "DragShift is running", "Drop files on the drop circle (bottom right)."))
     return qapp.exec()
 
 

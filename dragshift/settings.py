@@ -152,13 +152,6 @@ class SettingsWindow(GlassWindow):
             c.setCurrentIndex(idx)
             return c
 
-        grid.addWidget(QLabel("Open the menu with"), r, 0)
-        grid.addWidget(QLabel(TRIGGERS[0][1]), r, 1)
-        r += 1
-        hint = QLabel("…pressed while you’re dragging a file")
-        hint.setObjectName("dim")
-        grid.addWidget(hint, r, 1)
-        r += 1
 
         grid.addWidget(QLabel("Save results"), r, 0)
         self.output = combo(OUTPUTS, self.s.get("output"))
@@ -371,11 +364,10 @@ class WelcomeWindow(GlassWindow):
         super().__init__("Welcome to DragShift", size=(560, 430))
         self.s = settings
         steps = [
-            ("1", "Start dragging any file", "in Finder or on the desktop" if IS_MAC else
-             "in your file manager (Thunar, Nautilus…)" if IS_LINUX else "in File Explorer or on the desktop"),
-            ("2", f"Press {trigger_label}", "the glass menu opens right under your cursor"),
-            ("3", "Drop it on a slice", "the result is saved next to the original"),
-            ("⇄", f"Tap {trigger_label} again", "to switch between Convert and Tools"),
+            ("1", "Drag any file onto the drop circle", "it sits bottom right · double-click the tray icon to bring it back"),
+            ("2", "Pick what to do", "the glass menu opens around the circle"),
+            ("3", "Done", "the result is saved next to the original"),
+            ("⇅", "Scroll the mouse wheel", "to switch between Convert and Tools"),
         ]
         for n, head, sub in steps:
             row = QHBoxLayout()
@@ -411,8 +403,8 @@ class WelcomeWindow(GlassWindow):
         if IS_LINUX:
             from . import platform_linux
             if platform_linux.is_wayland():
-                note = QLabel("You're on a Wayland session: the Shift-while-dragging trigger needs X11 (e.g. XFCE). "
-                              "Right-click a file → Open With → DragShift still works.")
+                note = QLabel("You're on a Wayland session: if the drop circle doesn't stay on top, "
+                              "right-click a file → Open With → DragShift works too.")
                 note.setObjectName("warn")
                 note.setWordWrap(True)
                 self.body.addWidget(note)

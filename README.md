@@ -1,6 +1,6 @@
 # DragShift (+ Video, Audio, 3D & mehr)
 
-Fork von [DragShift](https://github.com/llamaboi55/DragShift) (MIT) mit Video-, Audio-, RAW-, 3D/CAD- und Adobe-Konvertierung, Verlauf, Drop-Icon, Ordner-Konvertierung und In-App-Updates. Datei ziehen → **Shift** → auf ein Segment fallen lassen.
+Fork von [DragShift](https://github.com/llamaboi55/DragShift) (MIT) mit Video-, Audio-, RAW-, 3D/CAD- und Adobe-Konvertierung, Verlauf, Drop-Icon, Ordner-Konvertierung und In-App-Updates. Datei auf den **Drop-Kreis** (unten rechts) ziehen → im Kreismenü wählen.
 
 **Download (Windows):** [neuestes Release](../../releases/latest) → **DragShift-Setup.exe** (empfohlen) oder die portable **DragShift.exe**. SmartScreen warnt, weil die App nicht signiert ist: *Weitere Informationen → Trotzdem ausführen*. FFmpeg und OpenSCAD sind enthalten.
 
@@ -22,7 +22,9 @@ Oder im [Release](../../releases/latest) **DragShift-mac-apple-silicon.dmg** (M1
 | **Adobe** – Premiere .prproj, Illustrator .ai | Premiere: Kopie für ältere Premiere-Versionen · AI: PDF, PNG, JPG, SVG | – |
 | PDF, Word, Text | wie im Original | wie im Original |
 
-**Neu in 1.8.1:** Das Menü öffnet sich nur noch mit **Shift** beim Ziehen – Strg/Alt + Ziehen (Auswahlrahmen, Kopieren) öffnet DragShift nicht mehr. Virenscan und Ordner-Icons sind wieder entfernt.
+**Neu in 1.8.2:** Kein Tasten-Auslöser mehr – weder Shift noch Strg beim Ziehen öffnen DragShift. Dateien einfach auf den Drop-Kreis ziehen (Doppelklick aufs Tray-Symbol holt ihn zurück).
+
+**1.8.1:** Virenscan und Ordner-Icons wieder entfernt.
 
 **Neu in 1.8: Screenshots und Bildschirmaufnahme.**
 - **Screenshots per Tastenkürzel** – funktionieren in jedem Programm: **Strg+Shift+1** Bereich → Zwischenablage (unten links erscheint eine Karte: reinziehen, *Edit*, *Save*), **Strg+Shift+2** Bereich → Editor, **Strg+Shift+3** ganzer Bildschirm → Editor. Beim Auswählen zeigt DragShift die Größe in Pixeln; Klick ohne Ziehen = ganzer Bildschirm, Shift = Quadrat, Esc = Abbruch.
@@ -45,12 +47,12 @@ Oder im [Release](../../releases/latest) **DragShift-mac-apple-silicon.dmg** (M1
 - **Kreismenü:** Die Kategorie (Convert ⇄ Tools) wechselt nur noch mit dem **Mausrad** – Hovern ändert nichts mehr.
 - **Tray-Symbol:** Einfacher Klick macht nichts mehr, **Doppelklick holt den Drop-Kreis nach unten rechts** (und schaltet ihn ein, falls er aus war).
 
-**Neu in 1.4: Screenshots aus Videos.** Video ziehen → Shift → *Tools → Screenshots*. Ein kleiner Player öffnet sich: Slider ziehen, ←/→ Bild für Bild, Shift+←/→ eine Sekunde, ±10 s, Abspielen mit 1×–16× (Leertaste), dann **Screenshot** (S oder Enter). Gespeichert wird der exakte Frame in voller Auflösung als PNG oder JPG neben dem Video („Clip 01m23.456s.png“); HDR-Videos (iPhone) werden für das Bild in normale Farben umgerechnet.
+**Neu in 1.4: Screenshots aus Videos.** Video auf den Drop-Kreis ziehen → *Tools → Screenshots*. Ein kleiner Player öffnet sich: Slider ziehen, ←/→ Bild für Bild, Shift+←/→ eine Sekunde, ±10 s, Abspielen mit 1×–16× (Leertaste), dann **Screenshot** (S oder Enter). Gespeichert wird der exakte Frame in voller Auflösung als PNG oder JPG neben dem Video („Clip 01m23.456s.png“); HDR-Videos (iPhone) werden für das Bild in normale Farben umgerechnet.
 
 **Neu in 1.3**
 - **Drop-Icon:** schwebender Knopf (an/aus im Tray-Menü und in den Einstellungen). Dateien oder Ordner hineinziehen → das Menü öffnet sich direkt daneben. Mit der Maus verschiebbar, Rechtsklick für Verlauf/Einstellungen/Ausblenden.
 - **Verlauf:** Tray → *History…* – Öffnen, Ordner zeigen, ✕ pro Eintrag, *Clear all* (die Dateien selbst bleiben).
-- **Ordner konvertieren:** Ordner aufs Icon ziehen, Rechtsklick auf einen Ordner → *Convert with DragShift…*, oder Shift-Drag. Pro Dateityp ist ein Ziel vorausgewählt (HEIC → JPG, MOV → MP4, WAV → MP3 …), Unterordner optional, Ergebnis in „Ordner (converted)“ mit gleicher Struktur.
+- **Ordner konvertieren:** Ordner aufs Icon ziehen, Rechtsklick auf einen Ordner → *Convert with DragShift…*. Pro Dateityp ist ein Ziel vorausgewählt (HEIC → JPG, MOV → MP4, WAV → MP3 …), Unterordner optional, Ergebnis in „Ordner (converted)“ mit gleicher Struktur.
 - **Updates im Programm:** einmal täglich oder Tray → *Check for updates…*: lädt das neue Setup und installiert es still, DragShift startet danach neu. Setzt voraus, dass dieses GitHub-Repo öffentlich ist.
 
 Kamera-RAW-**Video** von Blackmagic (BRAW), RED (R3D), ARRI und Canon Cinema RAW lässt sich nur mit den SDKs der Hersteller lesen – DragShift sagt das und verweist auf DaVinci Resolve. Premiere-Projekte aus älteren Versionen öffnet die neue Premiere selbst; das Werkzeug hier ist für die andere Richtung (neu → alt).
@@ -69,7 +71,7 @@ DragShift basiert auf [DragShift von llamaboi55](https://github.com/llamaboi55/D
 ## Original-README (upstream)
 
 
-Convert and edit files on **Windows, Mac and Linux** with a liquid-glass radial menu. Start dragging any file, press **Shift**, and drop it on a slice.
+Convert and edit files on **Windows, Mac and Linux** with a liquid-glass radial menu. Drop any file on the drop circle and pick a slice.
 
 ![DragShift radial menu and Add BG editor](docs/preview.png)
 

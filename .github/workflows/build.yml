@@ -259,8 +259,10 @@ jobs:
             Beim ersten Start meldet macOS, dass die App nicht geprüft werden kann: einmal **Fertig** klicken, dann *Systemeinstellungen → Datenschutz & Sicherheit → Dennoch öffnen*. Oder im Terminal: `xattr -dr com.apple.quarantine /Applications/DragShift.app`
             DragShift sitzt dann oben in der Menüleiste.
 
-            **Neu in 1.8.1**
-            - Das Kreismenü öffnet sich nur noch mit **Shift** beim Ziehen einer Datei. Strg/Alt + Ziehen (Auswahlrahmen, Kopieren, Fenster) öffnet DragShift nicht mehr.
+            **Neu in 1.8.2**
+            - Kein Tasten-Auslöser mehr: weder Shift noch Strg beim Ziehen öffnen das Kreismenü. Dateien einfach auf den Drop-Kreis unten rechts ziehen (Doppelklick aufs Tray-Symbol holt ihn zurück).
+
+            **1.8.1**
             - Virenscan und Ordner-Icons entfernt.
 
             **Aus 1.8**

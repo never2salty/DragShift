@@ -187,16 +187,10 @@ def test_start_menu_has_capture_items():
 
 
 
-def test_only_shift_opens_the_menu():
-    """Ctrl/Alt + drag (selection rectangles, copies) must never open DragShift."""
-    from dragshift.settings import TRIGGERS, Settings
-    from dragshift.trigger import VK_SHIFT, DragShiftWatcher
-    assert [k for k, _ in TRIGGERS] == ["shift"]
-    s = Settings()
-    s.q.setValue("trigger", "ctrl")              # what an older version may have saved
-    assert s.get("trigger") == "shift"
-    s.set("trigger", "alt")
-    assert s.get("trigger") == "shift"
-    w = DragShiftWatcher(lambda: False, lambda: False)
-    w.set_key("ctrl")
-    assert w.vk == VK_SHIFT and w.key_name == "shift"
+def test_no_key_trigger_menu():
+    """1.8.2: neither Shift nor Ctrl + drag opens DragShift; files go onto the drop circle."""
+    import inspect
+    from dragshift import app, settings
+    src = inspect.getsource(app)
+    assert "DragShiftWatcher" not in src and "show_menu" not in src
+    assert "Open the menu with" not in inspect.getsource(settings)
